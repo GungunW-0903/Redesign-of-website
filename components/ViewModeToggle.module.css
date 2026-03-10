@@ -1,0 +1,59 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(232, 237, 245, 0.78);
+}
+
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.button,
+.active {
+  min-height: 34px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.button {
+  background: transparent;
+  color: rgba(234, 238, 246, 0.76);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.active {
+  background: linear-gradient(135deg, #d2ac67 0%, #f0deba 100%);
+  color: #081321;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .active {
+    transition: none;
+  }
+}

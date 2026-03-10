@@ -1,0 +1,480 @@
+.main {
+  padding-top: 1.8rem;
+  padding-bottom: 3.3rem;
+}
+
+.pageFrame {
+  --cse-text: #10243d;
+  --cse-subtle: #2b4460;
+  --cse-muted: #4f6479;
+  --cse-border: #d4ddd8;
+  --cse-surface: #ffffff;
+  --cse-surface-alt: #fcfcfa;
+  --cse-chip-bg: #eef2ed;
+  --cse-nav-bg: rgba(255, 255, 255, 0.86);
+  --cse-nav-hover: #f2f4ef;
+  --cse-hero-bg:
+    radial-gradient(circle at 12% 15%, rgba(242, 190, 92, 0.22), transparent 45%),
+    linear-gradient(130deg, #194165 0%, #2a567c 100%);
+  --cse-hero-panel-bg: rgba(8, 21, 36, 0.35);
+  --cse-hero-button-bg: rgba(255, 255, 255, 0.1);
+  --cse-hero-button-bg-hover: rgba(255, 255, 255, 0.16);
+  --cse-hero-button-border: rgba(255, 255, 255, 0.3);
+  position: relative;
+  isolation: isolate;
+  color: var(--cse-text);
+  transition: color 0.28s ease, background 0.34s ease, border-color 0.28s ease, box-shadow 0.34s ease;
+}
+
+.pageFrame[data-mode="dark"] {
+  --cse-text: #edf3fb;
+  --cse-subtle: #d8e4f5;
+  --cse-muted: rgba(212, 220, 234, 0.76);
+  --cse-border: rgba(201, 163, 91, 0.18);
+  --cse-surface: rgba(10, 19, 33, 0.9);
+  --cse-surface-alt: rgba(14, 26, 42, 0.88);
+  --cse-chip-bg: rgba(255, 255, 255, 0.06);
+  --cse-nav-bg: rgba(7, 16, 28, 0.82);
+  --cse-nav-hover: rgba(255, 255, 255, 0.08);
+  --cse-hero-bg:
+    radial-gradient(circle at 14% 12%, rgba(214, 181, 116, 0.24), transparent 44%),
+    linear-gradient(135deg, #07111c, #0e2238 56%, #17304a 100%);
+  --cse-hero-panel-bg: rgba(7, 16, 28, 0.62);
+  --cse-hero-button-bg: rgba(255, 255, 255, 0.06);
+  --cse-hero-button-bg-hover: rgba(255, 255, 255, 0.12);
+  --cse-hero-button-border: rgba(214, 181, 116, 0.26);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(214, 181, 116, 0.12), transparent 26%),
+    linear-gradient(180deg, rgba(7, 16, 28, 0.82), rgba(10, 20, 34, 0.72));
+  border: 1px solid rgba(201, 163, 91, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  padding: 1.2rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--cse-border);
+  background: var(--cse-hero-bg);
+  color: #f7f8fc;
+  padding: clamp(1.3rem, 2vw + 0.8rem, 2.6rem);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, background 0.34s ease;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -72px;
+  top: -92px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+  filter: blur(10px);
+  animation: floatHalo 11s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.hero p:first-child {
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.7rem, 3.2vw, 3rem);
+  max-width: 18ch;
+}
+
+.heroText {
+  margin-top: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 64ch;
+}
+
+.heroActions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.heroActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--cse-hero-button-border);
+  background: var(--cse-hero-button-bg);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 0.9rem;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.heroActions a:hover,
+.heroActions a:focus-visible {
+  transform: translateY(-2px);
+  background: var(--cse-hero-button-bg-hover);
+}
+
+.heroPanel {
+  border-radius: 16px;
+  border: 1px solid var(--cse-hero-button-border);
+  background: var(--cse-hero-panel-bg);
+  padding: 0.9rem;
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.toggleRow {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.heroPanelLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.heroPanel ul {
+  list-style: none;
+  margin-top: 0.65rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.heroPanel li {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.56rem;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.heroPanel li:hover,
+.heroPanel li:focus-within {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.heroPanel span {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.heroPanel strong {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.86rem;
+}
+
+.jumpNav {
+  position: sticky;
+  top: 90px;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--cse-border);
+  background: var(--cse-nav-bg);
+  padding: 0.6rem;
+  z-index: 10;
+}
+
+.jumpNav a {
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-weight: 700;
+  color: var(--cse-subtle);
+  font-size: 0.84rem;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.jumpNav a:hover,
+.jumpNav a:focus-visible {
+  transform: translateY(-1px);
+  background: var(--cse-nav-hover);
+}
+
+.section {
+  margin-top: 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cse-border);
+  background: var(--cse-surface);
+  box-shadow: 0 10px 24px rgba(16, 36, 61, 0.05);
+  padding: 1rem;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, background 0.28s ease;
+}
+
+.section h2 {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  color: var(--cse-text);
+}
+
+.section > p {
+  margin-top: 0.6rem;
+  color: var(--cse-muted);
+  max-width: 72ch;
+}
+
+.programGrid,
+.labGrid,
+.serviceGrid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.highlightsGrid,
+.thrustGrid {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.highlightCard,
+.thrustCard {
+  border-radius: 12px;
+  border: 1px solid var(--cse-border);
+  background: var(--cse-surface-alt);
+  padding: 0.9rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.highlightCard:hover,
+.highlightCard:focus-within,
+.thrustCard:hover,
+.thrustCard:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.08);
+}
+
+.highlightCard h3 {
+  font-size: 1.15rem;
+  color: var(--cse-text);
+}
+
+.highlightCard h4 {
+  margin-top: 0.22rem;
+  font-size: 0.94rem;
+  color: var(--cse-subtle);
+}
+
+.highlightCard p {
+  margin-top: 0.45rem;
+  color: var(--cse-muted);
+  font-size: 0.9rem;
+}
+
+.thrustCard h3 {
+  font-size: 1.05rem;
+  color: var(--cse-text);
+}
+
+.thrustCard p {
+  margin-top: 0.45rem;
+  color: var(--cse-muted);
+  font-size: 0.92rem;
+}
+
+.thrustCard ul {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.thrustCard li {
+  border-radius: 999px;
+  background: var(--cse-chip-bg);
+  color: var(--cse-subtle);
+  font-size: 0.77rem;
+  padding: 0.22rem 0.58rem;
+}
+
+.programCard,
+.labCard,
+.serviceCard {
+  border-radius: 12px;
+  border: 1px solid var(--cse-border);
+  background: var(--cse-surface-alt);
+  padding: 0.85rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.programCard:hover,
+.programCard:focus-within,
+.labCard:hover,
+.labCard:focus-within,
+.serviceCard:hover,
+.serviceCard:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.08);
+}
+
+.programCard h3,
+.labCard h3,
+.serviceCard h3 {
+  font-size: 1.02rem;
+  color: var(--cse-text);
+}
+
+.programCard p,
+.labCard p,
+.serviceCard p {
+  margin-top: 0.45rem;
+  color: var(--cse-muted);
+  font-size: 0.92rem;
+}
+
+.programCard ul {
+  margin-top: 0.65rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.programCard li {
+  border-radius: 999px;
+  background: var(--cse-chip-bg);
+  color: var(--cse-subtle);
+  font-size: 0.77rem;
+  padding: 0.22rem 0.58rem;
+}
+
+.timeline {
+  margin-top: 0.85rem;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.timeline li {
+  border-radius: 12px;
+  border: 1px solid var(--cse-border);
+  background: var(--cse-surface-alt);
+  padding: 0.85rem;
+  position: relative;
+  padding-left: 2.3rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.timeline li:hover,
+.timeline li:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.08);
+}
+
+.timeline h3 {
+  color: var(--cse-text);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1.08rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline p {
+  margin-top: 0.35rem;
+  color: var(--cse-muted);
+}
+
+@keyframes floatHalo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-18px, 10px, 0) scale(1.08);
+  }
+}
+
+@media (max-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .toggleRow {
+    justify-content: flex-start;
+  }
+
+  .highlightsGrid,
+  .thrustGrid,
+  .programGrid,
+  .labGrid,
+  .serviceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .jumpNav {
+    position: static;
+    border-radius: 14px;
+  }
+
+  .heroActions a {
+    width: 100%;
+  }
+
+  .heroGrid,
+  .highlightsGrid,
+  .thrustGrid,
+  .programGrid,
+  .labGrid,
+  .serviceGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageFrame,
+  .hero,
+  .hero::after,
+  .heroActions a,
+  .heroPanel,
+  .heroPanel li,
+  .jumpNav a,
+  .section,
+  .highlightCard,
+  .thrustCard,
+  .programCard,
+  .labCard,
+  .serviceCard,
+  .timeline li {
+    transition: none;
+    animation: none;
+  }
+}

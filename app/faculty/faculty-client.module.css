@@ -1,0 +1,492 @@
+.wrap {
+  margin-top: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.profilePanel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface);
+  box-shadow: 0 14px 30px rgba(16, 36, 61, 0.07);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, background 0.3s ease;
+}
+
+.profilePanel::before,
+.explorer::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -18%;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: translateX(-200%) rotate(12deg);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.profilePanel:hover,
+.profilePanel:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(16, 36, 61, 0.1);
+}
+
+.profilePanel:hover::before,
+.profilePanel:focus-within::before,
+.explorer:hover::before,
+.explorer:focus-within::before {
+  transform: translateX(720%) rotate(12deg);
+}
+
+.profileMedia {
+  display: flex;
+  justify-content: center;
+}
+
+.photo {
+  width: 220px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface-alt);
+  transition: transform 0.26s ease, border-color 0.26s ease;
+}
+
+.photoFallback {
+  width: 220px;
+  height: 260px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--faculty-muted);
+  border: 1px dashed var(--faculty-border);
+  background: var(--faculty-surface-alt);
+}
+
+.designation {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  color: var(--faculty-accent);
+}
+
+.profileBody h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  margin-top: 0.2rem;
+  color: var(--faculty-text);
+}
+
+.department {
+  color: var(--faculty-subtle);
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+.about {
+  margin-top: 0.7rem;
+  color: var(--faculty-muted);
+  max-width: 70ch;
+}
+
+.contactGrid {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.contactGrid dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faculty-muted);
+}
+
+.contactGrid dd {
+  font-size: 0.94rem;
+  margin-top: 0.1rem;
+  font-weight: 600;
+  color: var(--faculty-text);
+}
+
+.tags {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.tags li {
+  border-radius: 999px;
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-chip-bg);
+  color: var(--faculty-subtle);
+  padding: 0.27rem 0.62rem;
+  font-size: 0.82rem;
+}
+
+.linkRow {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.linkRow a {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--faculty-link-border);
+  background: var(--faculty-link-bg);
+  color: var(--faculty-subtle);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.72rem;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.linkRow a:hover,
+.linkRow a:focus-visible {
+  transform: translateY(-2px);
+  background: var(--faculty-link-bg-hover);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.stats article {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface-alt);
+  padding: 0.95rem 1rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.stats article:hover,
+.stats article:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.08);
+}
+
+.stats h3 {
+  font-size: 1.6rem;
+  color: var(--faculty-text);
+}
+
+.stats p {
+  color: var(--faculty-muted);
+  font-size: 0.86rem;
+}
+
+.sectionPulse {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.sectionPulse article {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface-alt);
+  padding: 0.9rem 1rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.sectionPulse article:hover,
+.sectionPulse article:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.08);
+}
+
+.sectionPulse h3 {
+  font-size: 1.15rem;
+  color: var(--faculty-text);
+}
+
+.sectionPulse p {
+  margin-top: 0.15rem;
+  color: var(--faculty-muted);
+  font-size: 0.84rem;
+}
+
+.explorer {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface);
+  padding: 1rem;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, background 0.3s ease;
+}
+
+.explorer:hover,
+.explorer:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(16, 36, 61, 0.08);
+}
+
+.explorerHeader h2 {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  color: var(--faculty-text);
+}
+
+.explorerHeader p {
+  margin-top: 0.3rem;
+  color: var(--faculty-muted);
+}
+
+.toolbar {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tabButton,
+.tabActive {
+  border: 1px solid var(--faculty-tab-border);
+  border-radius: 999px;
+  background: var(--faculty-tab-bg);
+  color: var(--faculty-tab-text);
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.tabButton:hover,
+.tabButton:focus-visible,
+.tabActive:hover,
+.tabActive:focus-visible {
+  transform: translateY(-1px);
+}
+
+.tabActive {
+  background: var(--faculty-tab-active-bg);
+  color: var(--faculty-tab-active-text);
+  border-color: var(--faculty-tab-active-border);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.field span {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faculty-muted);
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid var(--faculty-border);
+  border-radius: 10px;
+  background: var(--faculty-input-bg);
+  color: var(--faculty-text);
+  min-height: 42px;
+  padding: 0 0.72rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.28s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--faculty-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--faculty-accent) 16%, transparent);
+  outline: none;
+}
+
+.resultBar {
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.resultBar p {
+  color: var(--faculty-muted);
+  font-size: 0.88rem;
+}
+
+.resultBar strong {
+  color: var(--faculty-text);
+}
+
+.resetButton {
+  border-radius: 999px;
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-reset-bg);
+  color: var(--faculty-subtle);
+  font-weight: 700;
+  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.resetButton:hover,
+.resetButton:focus-visible {
+  transform: translateY(-1px);
+  background: var(--faculty-reset-bg-hover);
+}
+
+.empty {
+  margin-top: 0.9rem;
+  border-radius: 10px;
+  background: var(--faculty-empty-bg);
+  border: 1px solid var(--faculty-empty-border);
+  color: var(--faculty-empty-text);
+  padding: 0.75rem 0.9rem;
+}
+
+.cardGrid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.dataCard {
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--faculty-border);
+  background: var(--faculty-surface-alt);
+  padding: 0.9rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.dataCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--faculty-accent);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.1);
+}
+
+.dataCard:hover .subtitle,
+.dataCard:focus-within .subtitle {
+  transform: translateX(2px);
+}
+
+.dataCard h3 {
+  font-size: 1.04rem;
+  color: var(--faculty-text);
+}
+
+.subtitle {
+  margin-top: 0.2rem;
+  color: var(--faculty-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.22s ease;
+}
+
+.description {
+  margin-top: 0.55rem;
+  color: var(--faculty-muted);
+  font-size: 0.9rem;
+}
+
+.metaList {
+  margin-top: 0.7rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.metaList li {
+  border-radius: 999px;
+  background: var(--faculty-chip-bg);
+  color: var(--faculty-subtle);
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+}
+
+.dataCard a {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  color: var(--faculty-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .profilePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .profileMedia {
+    justify-content: flex-start;
+  }
+
+  .photo,
+  .photoFallback {
+    width: min(280px, 100%);
+    height: auto;
+    min-height: 240px;
+  }
+
+  .cardGrid,
+  .stats,
+  .sectionPulse {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profilePanel,
+  .profilePanel::before,
+  .photo,
+  .linkRow a,
+  .stats article,
+  .sectionPulse article,
+  .explorer,
+  .explorer::before,
+  .tabButton,
+  .tabActive,
+  .field input,
+  .field select,
+  .resetButton,
+  .dataCard,
+  .subtitle {
+    transition: none;
+  }
+}
