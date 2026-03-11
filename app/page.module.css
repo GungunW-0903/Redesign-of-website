@@ -403,6 +403,387 @@
   white-space: nowrap;
 }
 
+.aboutShowcase {
+  margin-top: 1.2rem;
+}
+
+.aboutPanel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  text-align: left;
+  row-gap: 0.34rem;
+  border-radius: 26px;
+  border: 1px solid rgba(201, 163, 91, 0.14);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+  padding: clamp(1.2rem, 1.2vw + 0.95rem, 1.8rem);
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+  background:
+    radial-gradient(circle at 92% 6%, rgba(127, 165, 223, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(10, 20, 34, 0.96), rgba(8, 16, 28, 0.96));
+  animation: aboutPanelIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aboutPanel:hover,
+.aboutPanel:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(201, 163, 91, 0.2);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.24);
+}
+
+.sectionHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.sectionLine {
+  position: relative;
+  flex: 1;
+  min-width: 72px;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(201, 163, 91, 0.42), rgba(137, 167, 214, 0.08));
+}
+
+.sectionLine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%);
+  animation: sectionLineSweep 1400ms ease-out 220ms both;
+}
+
+.aboutPanel h2 {
+  margin-top: 0.22rem;
+  color: #f4efe3;
+  font-size: clamp(1.9rem, 3.1vw, 2.55rem);
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+.aboutLead {
+  margin-top: 0.18rem;
+  width: min(100%, 72ch);
+  color: rgba(218, 226, 239, 0.84);
+  font-size: 1rem;
+  line-height: 1.72;
+  font-family: var(--font-sora), "Segoe UI", sans-serif;
+  text-wrap: pretty;
+}
+
+.aboutHighlights {
+  margin-top: 0.62rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.72rem;
+  width: 100%;
+}
+
+.aboutHighlight {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 163, 91, 0.12);
+  background: rgba(10, 20, 34, 0.5);
+  padding: 0.92rem 0.96rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  animation: aboutTileIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aboutHighlight:nth-child(1) {
+  animation-delay: 90ms;
+}
+
+.aboutHighlight:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.aboutHighlight:nth-child(3) {
+  animation-delay: 210ms;
+}
+
+.aboutHighlight:hover,
+.aboutHighlight:focus-within {
+  border-color: rgba(201, 163, 91, 0.2);
+  background: rgba(10, 20, 34, 0.65);
+}
+
+.aboutTag {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(212, 184, 124, 0.88);
+}
+
+.aboutHighlight h3 {
+  margin-top: 0.46rem;
+  color: #f5f1e7;
+  font-size: 1.04rem;
+  line-height: 1.3;
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+
+.aboutHighlight p:last-child {
+  margin-top: 0.48rem;
+  color: rgba(212, 220, 234, 0.72);
+  font-size: 0.89rem;
+  line-height: 1.58;
+}
+
+.aboutAction {
+  margin-top: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e2c27f;
+  font-weight: 700;
+  transition: gap 0.2s ease;
+}
+
+.aboutAction::after {
+  content: "->";
+}
+
+.aboutAction:hover,
+.aboutAction:focus-visible {
+  text-decoration: underline;
+}
+
+.directorShowcase {
+  margin-top: 1.1rem;
+}
+
+.directorSpotlight {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(201, 163, 91, 0.16);
+  background:
+    linear-gradient(135deg, rgba(12, 25, 43, 0.98), rgba(8, 17, 30, 0.98));
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.26);
+  padding: 1.15rem;
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: center;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+  animation: directorReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.directorSpotlight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #d2ac67 0%, rgba(210, 172, 103, 0.18) 100%);
+}
+
+.directorSpotlight::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -28%;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: directorSweep 7.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.directorSpotlight:hover,
+.directorSpotlight:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(201, 163, 91, 0.26);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+}
+
+.directorMedia {
+  display: flex;
+  justify-content: center;
+  animation: directorMediaIn 760ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.directorFigure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(201, 163, 91, 0.16);
+  background:
+    linear-gradient(180deg, rgba(9, 18, 31, 0.96), rgba(7, 14, 25, 0.96));
+  width: min(100%, 280px);
+  justify-self: center;
+  align-self: center;
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  padding: 0.3rem;
+}
+
+.directorFigure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.directorImage {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+  transform: scale(1.01);
+  transition: transform 0.36s ease;
+  animation: directorPortraitFloat 8.4s ease-in-out infinite;
+}
+
+.directorSpotlight:hover .directorImage,
+.directorSpotlight:focus-within .directorImage {
+  transform: scale(1.03);
+}
+
+.directorNarrative {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+
+.directorTag {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(212, 184, 124, 0.9);
+}
+
+.directorNarrative h2 {
+  margin-top: 0.4rem;
+  color: #f5f1e7;
+  font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+  font-family: var(--font-merriweather), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.directorRole {
+  margin-top: 0.34rem;
+  color: rgba(184, 210, 243, 0.84);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.directorIntro {
+  margin-top: 0.72rem;
+  color: rgba(220, 227, 239, 0.8);
+  font-size: 0.93rem;
+  line-height: 1.58;
+}
+
+.directorMessage {
+  margin-top: 0.68rem;
+  padding-left: 0.8rem;
+  border-left: 2px solid rgba(201, 163, 91, 0.34);
+  color: rgba(235, 240, 248, 0.84);
+  font-size: 0.9rem;
+  line-height: 1.56;
+}
+
+.directorBadgeRow {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.directorBadgeRow span {
+  border-radius: 999px;
+  border: 1px solid rgba(137, 167, 214, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(225, 233, 246, 0.86);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.32rem 0.68rem;
+  animation: directorBadgeIn 480ms ease both;
+}
+
+.directorBadgeRow span:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.directorBadgeRow span:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.directorBadgeRow span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.directorActions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.directorPrimary,
+.directorSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.directorPrimary {
+  color: #0a1522;
+  background: linear-gradient(135deg, #d2ac67 0%, #f0deba 100%);
+  box-shadow: 0 14px 28px rgba(150, 113, 52, 0.26);
+}
+
+.directorPrimary:hover,
+.directorPrimary:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px rgba(150, 113, 52, 0.34);
+}
+
+.directorSecondary {
+  color: #edf1f8;
+  border: 1px solid rgba(137, 167, 214, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.directorSecondary:hover,
+.directorSecondary:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .campusShowcase {
   margin-top: 1.2rem;
 }
@@ -422,6 +803,7 @@
   gap: 1rem;
   align-items: stretch;
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  animation: campusCardIn 660ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .campusCard:hover,
@@ -438,6 +820,21 @@
   border: 1px solid rgba(201, 163, 91, 0.18);
   min-height: 280px;
   background: rgba(7, 16, 28, 0.8);
+}
+
+.campusMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 30%, rgba(255, 255, 255, 0.13) 52%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 820ms ease;
+  pointer-events: none;
+}
+
+.campusCard:hover .campusMedia::after,
+.campusCard:focus-within .campusMedia::after {
+  transform: translateX(130%);
 }
 
 .campusImage {
@@ -705,24 +1102,24 @@
 }
 
 .heroSignalCard::before,
+.aboutPanel::before,
+.aboutHighlight::before,
+.directorSpotlight::before,
 .pathCard::before,
 .statCard::before,
 .infoCard::before,
 .featureCard::before {
-  content: "";
-  position: absolute;
-  top: -25%;
-  bottom: -25%;
-  left: -32%;
-  width: 34%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-  transform: translateX(-180%) rotate(12deg);
-  transition: transform 0.75s ease;
-  pointer-events: none;
+  display: none;
 }
 
 .heroSignalCard:hover::before,
 .heroSignalCard:focus-within::before,
+.aboutPanel:hover::before,
+.aboutPanel:focus-within::before,
+.aboutHighlight:hover::before,
+.aboutHighlight:focus-within::before,
+.directorSpotlight:hover::before,
+.directorSpotlight:focus-within::before,
 .pathCard:hover::before,
 .pathCard:focus-within::before,
 .statCard:hover::before,
@@ -731,7 +1128,7 @@
 .infoCard:focus-within::before,
 .featureCard:hover::before,
 .featureCard:focus-within::before {
-  transform: translateX(420%) rotate(12deg);
+  display: none;
 }
 
 .heroSignalCard:nth-child(1),
@@ -780,6 +1177,117 @@
   }
 }
 
+@keyframes aboutPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sectionLineSweep {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes aboutTileIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes campusCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes directorReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes directorMediaIn {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes directorSweep {
+  0%,
+  100% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+
+  40%,
+  60% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(300%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes directorPortraitFloat {
+  0%,
+  100% {
+    transform: scale(1.01) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.02) translateY(-4px);
+  }
+}
+
+@keyframes directorBadgeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -824,6 +1332,18 @@
   .heroSignalGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .directorSpotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .directorMedia {
+    justify-content: flex-start;
+  }
+
+  .directorFigure {
+    width: min(100%, 280px);
+  }
 }
 
 @media (max-width: 720px) {
@@ -831,8 +1351,23 @@
     border-radius: 24px;
   }
 
+  .aboutPanel,
+  .directorSpotlight,
   .campusCard {
     border-radius: 22px;
+  }
+
+  .directorSpotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .directorMedia {
+    justify-content: center;
+  }
+
+  .directorFigure {
+    width: min(100%, 320px);
+    margin-inline: auto;
   }
 
   .heroActions {
@@ -852,10 +1387,24 @@
     grid-template-columns: 1fr;
   }
 
+  .aboutHighlights {
+    grid-template-columns: 1fr;
+  }
+
+  .directorActions {
+    flex-direction: column;
+  }
+
+  .directorPrimary,
+  .directorSecondary {
+    width: 100%;
+  }
+
   .section {
     margin-top: 2rem;
   }
 
+  .directorFigure,
   .noticePanel,
   .statCard,
   .infoCard,
@@ -874,6 +1423,13 @@
   .liveBadge,
   .heroContent,
   .noticePanel,
+  .aboutPanel,
+  .aboutHighlight,
+  .campusCard,
+  .directorFigure,
+  .directorSpotlight,
+  .directorMedia,
+  .directorImage,
   .statCard,
   .infoCard,
   .featureCard {
@@ -883,8 +1439,14 @@
   .utilityLink,
   .primaryAction,
   .secondaryAction,
+  .directorPrimary,
+  .directorSecondary,
   .tickerTrack,
   .heroSignalCard,
+  .aboutPanel,
+  .aboutHighlight,
+  .directorSpotlight,
+  .directorImage,
   .pathCard,
   .infoCard,
   .featureCard,
@@ -894,11 +1456,18 @@
   }
 
   .heroSignalCard::before,
+  .aboutPanel::before,
+  .aboutHighlight::before,
+  .directorSpotlight::before,
+  .directorSpotlight::after,
   .pathCard::before,
   .statCard::before,
   .infoCard::before,
-  .featureCard::before {
-    transition: none;
+  .featureCard::before,
+  .sectionLine::after,
+  .campusMedia::after,
+  .directorFigure::after {
+    display: none;
   }
 
   .tickerTrack {

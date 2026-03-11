@@ -18,7 +18,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  distance = 24,
+  distance = 16,
   once = true,
   threshold = 0.16,
   style,

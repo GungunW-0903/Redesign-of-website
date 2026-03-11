@@ -73,6 +73,37 @@ const heroSignals = [
   },
 ];
 
+const aboutHighlights = [
+  {
+    tag: "Legacy",
+    title: "A long-standing technical institution",
+    body: "Established in 1886 as Bihar School of Engineering, NIT Patna has grown into an Institute of National Importance with a strong academic foundation.",
+  },
+  {
+    tag: "Vision",
+    title: "Education aligned with national priorities",
+    body: "The institute advances engineering education and research that supports industry, society, and long-term national development goals.",
+  },
+  {
+    tag: "Mission",
+    title: "Research, innovation, and academic rigor",
+    body: "NIT Patna fosters high-quality undergraduate, postgraduate, and doctoral programmes through research-led teaching and institutional discipline.",
+  },
+];
+
+const directorSignals = ["Academic Leadership", "Research Excellence", "Institutional Development"];
+
+const directorProfile = {
+  name: "Prof. Pradip K. Jain",
+  role: "Director, National Institute of Technology Patna",
+  intro:
+    "Prof. P.K. Jain provides strategic academic leadership with a sustained focus on institutional quality, faculty development, and research outcomes.",
+  message:
+    "His vision emphasizes disciplined technical education, impactful research, and meaningful service to society.",
+  email: "director@nitp.ac.in",
+  profileHref: "https://www.nitp.ac.in/Institute/Director",
+};
+
 const tickerItems = [
   "Admissions 2026 now open",
   "Faculty and Department intelligence",
@@ -343,6 +374,86 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </Reveal>
+
+        <Reveal as="section" id="about" className={`container ${styles.aboutShowcase}`} delay={100}>
+          <article className={styles.aboutPanel}>
+            <div className={styles.sectionHeaderRow}>
+              <p className={styles.sectionLabel}>About Us</p>
+              <span className={styles.sectionLine} aria-hidden="true" />
+            </div>
+
+            <h2>Institutional excellence rooted in legacy, research, and public purpose.</h2>
+            <p className={styles.aboutLead}>
+              Established in 1886 as Bihar School of Engineering, NIT Patna is the 18th
+              National Institute of Technology recognized by the Government of India. Today,
+              it combines institutional heritage with contemporary teaching, research, and
+              innovation across engineering, science, and allied domains.
+            </p>
+
+            <div className={styles.aboutHighlights}>
+              {aboutHighlights.map((item) => (
+                <article key={item.title} className={styles.aboutHighlight}>
+                  <p className={styles.aboutTag}>{item.tag}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
+            </div>
+
+            <a
+              href="https://www.nitp.ac.in/Institute"
+              target="_blank"
+              rel="noreferrer"
+              className={styles.aboutAction}
+            >
+              Explore Institute Overview
+            </a>
+          </article>
+        </Reveal>
+
+        <Reveal as="section" className={`container ${styles.directorShowcase}`} delay={112}>
+          <article className={styles.directorSpotlight} aria-label="Director profile">
+            <div className={styles.directorMedia}>
+              <div className={styles.directorFigure}>
+                <Image
+                  src="/director-pradip-k-jain.jpg"
+                  alt="Prof. Pradip K. Jain, Director of NIT Patna"
+                  width={520}
+                  height={620}
+                  className={styles.directorImage}
+                />
+              </div>
+            </div>
+
+            <div className={styles.directorNarrative}>
+              <p className={styles.directorTag}>Director&apos;s Message</p>
+              <h2>{directorProfile.name}</h2>
+              <p className={styles.directorRole}>{directorProfile.role}</p>
+              <p className={styles.directorIntro}>{directorProfile.intro}</p>
+              <p className={styles.directorMessage}>{directorProfile.message}</p>
+
+              <div className={styles.directorBadgeRow} aria-label="Director highlights">
+                {directorSignals.map((signal) => (
+                  <span key={signal}>{signal}</span>
+                ))}
+              </div>
+
+              <div className={styles.directorActions}>
+                <a
+                  href={directorProfile.profileHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.directorPrimary}
+                >
+                  View Director Profile
+                </a>
+                <a href={`mailto:${directorProfile.email}`} className={styles.directorSecondary}>
+                  {directorProfile.email}
+                </a>
+              </div>
+            </div>
+          </article>
         </Reveal>
 
         <Reveal as="section" className={`container ${styles.campusShowcase}`} delay={105}>
