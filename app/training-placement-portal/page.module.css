@@ -1,0 +1,255 @@
+﻿.pageShell {
+  position: relative;
+  overflow: hidden;
+  color: #edf1f8;
+  background:
+    radial-gradient(circle at 14% 0%, rgba(201, 163, 91, 0.18), transparent 34%),
+    radial-gradient(circle at 88% 10%, rgba(109, 143, 203, 0.18), transparent 30%),
+    linear-gradient(180deg, #07111c 0%, #0a1624 52%, #091320 100%);
+}
+
+.pageShell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(199, 162, 92, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199, 162, 92, 0.045) 1px, transparent 1px);
+  background-size: 86px 86px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.74), transparent 96%);
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.2rem;
+  padding-bottom: 3.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  border-radius: 28px;
+  border: 1px solid rgba(201, 163, 91, 0.16);
+  background:
+    linear-gradient(180deg, rgba(10, 19, 34, 0.95), rgba(8, 16, 28, 0.95)),
+    linear-gradient(136deg, rgba(201, 163, 91, 0.09), rgba(110, 144, 204, 0.08));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);
+  padding: clamp(1.2rem, 2.1vw + 0.8rem, 2.45rem);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: rgba(212, 184, 124, 0.9);
+}
+
+.hero h1 {
+  margin-top: 0.72rem;
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+  line-height: 1.05;
+  color: #f5f1e7;
+}
+
+.lead {
+  margin-top: 0.9rem;
+  max-width: 68ch;
+  color: rgba(217, 225, 237, 0.78);
+  line-height: 1.64;
+}
+
+/* ── Pillar grid (3 columns) ──────────────────────────── */
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pillarCard {
+  border-radius: 20px;
+  border: 1px solid rgba(110, 144, 204, 0.16);
+  background:
+    radial-gradient(circle at top left, rgba(201, 163, 91, 0.11), transparent 50%),
+    linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(8, 15, 27, 0.97));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  padding: 1.1rem 1.2rem;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.pillarCard:hover,
+.pillarCard:focus-within {
+  transform: translateY(-5px);
+  border-color: rgba(110, 144, 204, 0.3);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28);
+}
+
+.pillarTag {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(137, 167, 214, 0.88);
+  margin-bottom: 0.52rem;
+}
+
+.pillarCard h2 {
+  color: #f0ecdf;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.pillarCard p:not(.pillarTag) {
+  color: rgba(208, 218, 233, 0.72);
+  line-height: 1.62;
+  font-size: 0.93rem;
+}
+
+/* ── Portal action cards (2 columns) ─────────────────── */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cardTag {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(212, 184, 124, 0.9);
+  margin-bottom: 0.52rem;
+}
+
+.card {
+  border-radius: 22px;
+  border: 1px solid rgba(201, 163, 91, 0.18);
+  background:
+    radial-gradient(circle at top right, rgba(137, 167, 214, 0.14), transparent 42%),
+    radial-gradient(circle at bottom left, rgba(201, 163, 91, 0.1), transparent 48%),
+    linear-gradient(180deg, rgba(11, 20, 35, 0.96), rgba(8, 16, 28, 0.97));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+  padding: 1.3rem 1.4rem;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-5px);
+  border-color: rgba(201, 163, 91, 0.32);
+  box-shadow: 0 26px 52px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+  color: #f5f1e7;
+  font-size: 1.45rem;
+  line-height: 1.16;
+  margin-bottom: 0.54rem;
+}
+
+.card p:not(.cardTag) {
+  color: rgba(211, 220, 234, 0.74);
+  line-height: 1.62;
+}
+
+.cardLink {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: #e2c27f;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cardLink::after {
+  content: "→";
+}
+
+.cardLink:hover {
+  opacity: 0.8;
+}
+
+/* ── Help bar ─────────────────────────────────────────── */
+.helpBar {
+  border-radius: 18px;
+  border: 1px solid rgba(201, 163, 91, 0.12);
+  background: rgba(9, 18, 31, 0.72);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.helpBar p {
+  color: rgba(214, 223, 236, 0.76);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.68rem 1rem;
+  color: #edf1f8;
+  border: 1px solid rgba(137, 167, 214, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.backLink:hover,
+.backLink:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 1060px) {
+  .pillarGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    border-radius: 22px;
+  }
+
+  .pillarGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .pillarCard {
+    border-radius: 18px;
+  }
+
+  .backLink {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .pillarCard,
+  .backLink,
+  .cardLink {
+    transition: none;
+  }
+}

@@ -9,6 +9,7 @@ import { ViewModeToggle, type ViewMode } from "@/components/ViewModeToggle";
 import styles from "./page.module.css";
 
 const sectionLinks = [
+  { id: "iit-edge", label: "IIT-Style Edge" },
   { id: "overview", label: "Overview" },
   { id: "highlights", label: "Highlights" },
   { id: "programs", label: "Programs" },
@@ -17,6 +18,45 @@ const sectionLinks = [
   { id: "curriculum", label: "Curriculum Path" },
   { id: "student-services", label: "Student Services" },
   { id: "outcomes", label: "Outcomes" },
+];
+
+const heroBadges = [
+  "Research-mentored cohorts",
+  "Industry problem statements",
+  "Innovation and startup support",
+];
+
+const cseEdgeSignals = [
+  {
+    tag: "Academic Rigor",
+    title: "Studio-style learning before specialization",
+    note: "Course design prioritizes concept depth, lab intensity, and continuous coding practice from early semesters.",
+  },
+  {
+    tag: "Research Orientation",
+    title: "Faculty-guided pathways into publications",
+    note: "Mentored project groups help students transition from classroom understanding to research-grade outputs.",
+  },
+  {
+    tag: "Industry Alignment",
+    title: "Capstone and internship-ready engineering",
+    note: "Each stage of the curriculum is mapped to product development, systems thinking, and placement outcomes.",
+  },
+];
+
+const iitInspiredTracks = [
+  {
+    phase: "Year 1 and Year 2",
+    focus: "Mathematical foundations, programming discipline, and systems fundamentals.",
+  },
+  {
+    phase: "Year 3",
+    focus: "Advanced coursework with domain labs in AI, cloud, data, and cyber security.",
+  },
+  {
+    phase: "Year 4",
+    focus: "Capstone execution, internships, research papers, and placement acceleration.",
+  },
 ];
 
 const departmentStats = [
@@ -155,14 +195,14 @@ const outcomeTracks = [
 ];
 
 export function CsePageClient() {
-  const [mode, setMode] = useState<ViewMode>("light");
+  const [mode, setMode] = useState<ViewMode>("dark");
 
   return (
     <div className="siteShell">
       <a href="#main-content" className="skipLink">
         Skip to main content
       </a>
-      <MainNav />
+      <MainNav variant={mode === "dark" ? "dark" : "light"} />
 
       <main
         id="main-content"
@@ -181,10 +221,16 @@ export function CsePageClient() {
               </p>
 
               <div className={styles.heroActions}>
-                <a href="https://www.nitp.ac.in/Academic/Admission" target="_blank" rel="noreferrer">
+                <Link href="/admissions-admin-portal#admissions">
                   Admissions Portal
-                </a>
+                </Link>
                 <Link href="/faculty">Faculty Explorer</Link>
+              </div>
+
+              <div className={styles.heroBadges}>
+                {heroBadges.map((badge) => (
+                  <span key={badge}>{badge}</span>
+                ))}
               </div>
             </div>
 
@@ -218,6 +264,29 @@ export function CsePageClient() {
               {item.label}
             </a>
           ))}
+        </Reveal>
+
+        <Reveal as="section" id="iit-edge" className={`${styles.section} ${styles.edgeSection}`} delay={105}>
+          <p className={styles.sectionKicker}>IIT-Inspired Department Positioning</p>
+          <h2>Engineered for rigorous academics, visible research, and high-impact outcomes.</h2>
+          <div className={styles.edgeGrid}>
+            {cseEdgeSignals.map((signal) => (
+              <article key={signal.title} className={styles.edgeCard}>
+                <p className={styles.edgeTag}>{signal.tag}</p>
+                <h3>{signal.title}</h3>
+                <p>{signal.note}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className={styles.trackGrid}>
+            {iitInspiredTracks.map((track) => (
+              <article key={track.phase} className={styles.trackCard}>
+                <p className={styles.trackPhase}>{track.phase}</p>
+                <p>{track.focus}</p>
+              </article>
+            ))}
+          </div>
         </Reveal>
 
         <Reveal as="section" id="overview" className={styles.section} delay={110}>
@@ -325,7 +394,7 @@ export function CsePageClient() {
         </Reveal>
       </main>
 
-      <SiteFooter />
+      <SiteFooter variant={mode === "dark" ? "dark" : "light"} />
     </div>
   );
 }

@@ -222,6 +222,61 @@ export function FacultyClient({ data }: { data: FacultyApiResponse }) {
     return String(Math.max(...years));
   }, [cards]);
 
+  const latestPublicationYear = useMemo(() => {
+    const years = [
+      ...data.journal_papers.map((paper) => toYearNumber(paper.publication_year)),
+      ...data.conference_papers.map((paper) => toYearNumber(paper.conference_year)),
+    ].filter((year): year is number => typeof year === "number");
+
+    if (years.length === 0) {
+      return "N/A";
+    }
+
+    return String(Math.max(...years));
+  }, [data.conference_papers, data.journal_papers]);
+
+  const careerStartYear = useMemo(() => {
+    const years = data.work_experience
+      .map((item) => toYearNumber(yearFromDate(item.start_date)))
+      .filter((year): year is number => typeof year === "number");
+
+    if (years.length === 0) {
+      return "N/A";
+    }
+
+    return String(Math.min(...years));
+  }, [data.work_experience]);
+
+  const scholarlyHighlights = useMemo(() => {
+    return [
+      {
+        label: "Publication Timeline",
+        value: latestPublicationYear,
+        detail: "Latest publication year captured in integrated records.",
+      },
+      {
+        label: "Mentored Work",
+        value: String(data.project_supervision.length),
+        detail: "Project supervision entries available for student guidance visibility.",
+      },
+      {
+        label: "Career Span",
+        value: careerStartYear,
+        detail: "Earliest recorded professional start year from work experience data.",
+      },
+      {
+        label: "Research Signals",
+        value: String(researchTags.length || 0),
+        detail: "Distinct research-interest tags surfaced for quick thematic scanning.",
+      },
+    ];
+  }, [
+    careerStartYear,
+    data.project_supervision.length,
+    latestPublicationYear,
+    researchTags.length,
+  ]);
+
   const filteredCards = useMemo(() => {
     const searchQuery = normalize(searchText);
 
@@ -344,6 +399,16 @@ export function FacultyClient({ data }: { data: FacultyApiResponse }) {
             )}
           </div>
         </div>
+      </Reveal>
+
+      <Reveal as="section" className={styles.scholarRail} aria-label="Faculty impact highlights" delay={100}>
+        {scholarlyHighlights.map((item) => (
+          <article key={item.label} className={styles.scholarCard}>
+            <p className={styles.scholarLabel}>{item.label}</p>
+            <h3 className={styles.scholarValue}>{item.value}</h3>
+            <p className={styles.scholarDetail}>{item.detail}</p>
+          </article>
+        ))}
       </Reveal>
 
       <Reveal as="section" className={styles.stats} aria-label="Faculty statistics" delay={110}>

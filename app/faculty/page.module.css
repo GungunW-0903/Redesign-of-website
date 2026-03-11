@@ -161,6 +161,23 @@
   background: var(--faculty-hero-button-bg-hover);
 }
 
+.heroBadges {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.heroBadges span {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 0.25rem 0.62rem;
+}
+
 .heroMeta {
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -227,6 +244,49 @@
   word-break: break-all;
 }
 
+.lensGrid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.lensCard {
+  border-radius: 14px;
+  border: 1px solid var(--faculty-border);
+  background:
+    radial-gradient(circle at 85% 8%, rgba(150, 183, 232, 0.18), transparent 44%),
+    var(--faculty-surface);
+  padding: 0.95rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.lensCard:hover,
+.lensCard:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(16, 36, 61, 0.1);
+}
+
+.lensBadge {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--faculty-accent);
+}
+
+.lensCard h2 {
+  margin-top: 0.32rem;
+  color: var(--faculty-text);
+  font-size: 1.15rem;
+}
+
+.lensCard p:last-child {
+  margin-top: 0.46rem;
+  color: var(--faculty-muted);
+  font-size: 0.9rem;
+}
+
 .errorCard {
   margin-top: 1rem;
   border-radius: var(--radius-md);
@@ -256,12 +316,22 @@
 }
 
 @media (max-width: 920px) {
-  .heroGrid {
+  .heroGrid,
+  .lensGrid {
     grid-template-columns: 1fr;
   }
 
   .toggleRow {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .heroActions a,
+  .heroBadges span {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
   }
 }
 
@@ -271,7 +341,8 @@
   .hero::after,
   .heroActions a,
   .heroMeta,
-  .heroMeta li {
+  .heroMeta li,
+  .lensCard {
     transition: none;
     animation: none;
   }

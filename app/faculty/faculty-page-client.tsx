@@ -15,15 +15,36 @@ interface FacultyPageClientProps {
   apiError: string;
 }
 
+const heroBadges = [
+  "Live API-driven records",
+  "Research and mentoring visibility",
+  "Data explorer for quick decisions",
+];
+
+const academicLens = [
+  {
+    title: "Research Visibility",
+    body: "Show publication strength, indexing profile, and scholarly continuity in a recruiter-ready format.",
+  },
+  {
+    title: "Mentoring Depth",
+    body: "Highlight supervised projects, academic leadership, and longitudinal student outcomes.",
+  },
+  {
+    title: "Professional Credibility",
+    body: "Present education, work experience, and citation-linked records in one coherent faculty narrative.",
+  },
+];
+
 export function FacultyPageClient({ facultyData, apiError }: FacultyPageClientProps) {
-  const [mode, setMode] = useState<ViewMode>("light");
+  const [mode, setMode] = useState<ViewMode>("dark");
 
   return (
     <div className="siteShell">
       <a href="#main-content" className="skipLink">
         Skip to main content
       </a>
-      <MainNav />
+      <MainNav variant={mode === "dark" ? "dark" : "light"} />
 
       <main
         id="main-content"
@@ -33,10 +54,11 @@ export function FacultyPageClient({ facultyData, apiError }: FacultyPageClientPr
         <Reveal as="header" className={styles.hero} delay={60}>
           <div className={styles.heroGrid}>
             <div>
-              <p>Live API Powered View</p>
-              <h1>Faculty Profiles and Scholarly Records</h1>
+              <p>Institute Academic Intelligence Layer</p>
+              <h1>Faculty Profiles, Research Depth, and Scholarly Signals</h1>
               <p className={styles.subtext}>
-                Faculty records are integrated from the official institute data service.
+                Faculty records are integrated from the official institute data service and arranged
+                as a clean, decision-ready profile for students, collaborators, and recruiters.
               </p>
 
               <div className={styles.heroActions}>
@@ -44,6 +66,12 @@ export function FacultyPageClient({ facultyData, apiError }: FacultyPageClientPr
                   Institute Departments
                 </a>
                 <Link href="/department/cse">CSE Department Page</Link>
+              </div>
+
+              <div className={styles.heroBadges}>
+                {heroBadges.map((badge) => (
+                  <span key={badge}>{badge}</span>
+                ))}
               </div>
             </div>
 
@@ -71,6 +99,16 @@ export function FacultyPageClient({ facultyData, apiError }: FacultyPageClientPr
           </div>
         </Reveal>
 
+        <Reveal as="section" className={styles.lensGrid} aria-label="Faculty experience highlights" delay={90}>
+          {academicLens.map((item) => (
+            <article key={item.title} className={styles.lensCard}>
+              <p className={styles.lensBadge}>Faculty Lens</p>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </Reveal>
+
         {apiError ? (
           <Reveal as="section" className={styles.errorCard} aria-live="polite" role="status" delay={100}>
             <h2>Unable to load faculty data right now</h2>
@@ -81,7 +119,7 @@ export function FacultyPageClient({ facultyData, apiError }: FacultyPageClientPr
         )}
       </main>
 
-      <SiteFooter />
+      <SiteFooter variant={mode === "dark" ? "dark" : "light"} />
     </div>
   );
 }

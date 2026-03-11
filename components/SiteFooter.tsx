@@ -3,7 +3,10 @@ import styles from "./SiteFooter.module.css";
 
 const quickLinks = [
   { href: "https://www.nitp.ac.in/", label: "Official NIT Patna", external: true },
-  { href: "https://www.nitp.ac.in/Academic/Admission", label: "Admissions", external: true },
+  { href: "/admissions-admin-portal", label: "Admissions", external: false },
+  { href: "/training-placement-portal", label: "Training & Placement", external: false },
+  { href: "/recruitment-portal", label: "Recruitment", external: false },
+  { href: "/alumni-portal", label: "Alumni", external: false },
   { href: "/faculty", label: "Faculty Highlights" },
   { href: "/department/cse", label: "CSE Department" },
 ];

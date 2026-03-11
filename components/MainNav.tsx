@@ -5,6 +5,7 @@ import styles from "./MainNav.module.css";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/#academics", label: "Academics" },
+  { href: "/admissions-admin-portal", label: "Admissions Portal" },
   { href: "/#research", label: "Research" },
   { href: "/faculty", label: "Faculty" },
   { href: "/department/cse", label: "CSE Department" },

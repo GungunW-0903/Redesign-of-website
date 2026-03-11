@@ -161,6 +161,48 @@
   background: var(--faculty-link-bg-hover);
 }
 
+.scholarRail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.scholarCard {
+  border-radius: 14px;
+  border: 1px solid var(--faculty-border);
+  background:
+    radial-gradient(circle at 86% 8%, rgba(150, 183, 232, 0.16), transparent 44%),
+    var(--faculty-surface-alt);
+  padding: 0.95rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.28s ease;
+}
+
+.scholarCard:hover,
+.scholarCard:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(16, 36, 61, 0.1);
+}
+
+.scholarLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--faculty-accent);
+}
+
+.scholarValue {
+  margin-top: 0.3rem;
+  font-size: 1.55rem;
+  color: var(--faculty-text);
+}
+
+.scholarDetail {
+  margin-top: 0.36rem;
+  color: var(--faculty-muted);
+  font-size: 0.85rem;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -457,6 +499,7 @@
   }
 
   .cardGrid,
+  .scholarRail,
   .stats,
   .sectionPulse {
     grid-template-columns: 1fr;
@@ -476,6 +519,7 @@
   .profilePanel::before,
   .photo,
   .linkRow a,
+  .scholarCard,
   .stats article,
   .sectionPulse article,
   .explorer,

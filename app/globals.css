@@ -37,7 +37,7 @@ body {
     radial-gradient(circle at 89% 20%, rgba(207, 95, 66, 0.14), transparent 38%),
     linear-gradient(180deg, #f8f7f3 0%, var(--bg-canvas) 62%, #eceee7 100%);
   font-family: var(--font-sora), "Segoe UI", sans-serif;
-  line-height: 1.5;
+  line-height: 1.56;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -64,7 +64,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-merriweather), Georgia, serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
+  font-weight: 700;
 }
 
 :focus-visible {
